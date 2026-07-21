@@ -28,7 +28,7 @@ data2='''
 data=data1
 
 # data = [int(line) for line in data]; H=len(data)
-# data = [[int(column) for column in re.findall('-?\d+', line)] for line in data]; W,H=len(data[0]),len(data)
+# data = [[int(column) for column in re.findall(r'-?\d+', line)] for line in data]; W,H=len(data[0]),len(data)
 # data = [[int(column) for column in line] for line in data]; W,H=len(data[0]),len(data)
 # data = [[int(column) for column in line.split(',')] for line in data]; W,H=len(data[0]),len(data)
 # data = [[column for column in line] for line in data]; W,H=len(data[0]),len(data)
@@ -83,9 +83,9 @@ data=data1
 # 			for dx in range(-1, 2):
 # 				# if dx==0 and dy==0: continue
 # 				if abs(dx)+abs(dy)!=1: continue
-# 				newPositions.append((cost + 1, y+dy, x+dx))
+# 				newY,newX,newCost=y+dy,x+dx,cost+1
+# 				newPositions.append((newCost, newY, newX))
 # 	positions=newPositions
-
 
 # bfs (priority queue)
 # for j in range(H):
@@ -105,8 +105,9 @@ data=data1
 # 		for dx in range(-1, 2):
 # 			# if dx==0 and dy==0: continue
 # 			if abs(dx)+abs(dy)!=1: continue
-# 			if (y+dy, x+dx) in costs and cost+1 >= costs[(y+dy, x+dx)]: continue
-# 			heapq.heappush(positions, (cost+1, y+dy, x+dx))
+#			newY,newX,newCost=y+dy,x+dx,cost+1
+# 			if (newY, newX) in costs and newCost >= costs[(newY, newX)]: continue
+# 			heapq.heappush(positions, (newCost, newY, newX))
 # print(costs[(endY, endX)])
 
 # flood fill does NOT work when want a breadth first (minimum cost, that sort of thing)
