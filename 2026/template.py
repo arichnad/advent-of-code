@@ -7,10 +7,10 @@ import math, re, sys, itertools, functools, copy, json, threading, random, heapq
 
 # you CANNOT copy venv directories.  use this instead:  sudo apt install pypy3-venv && pypy3 -m venv .venv
 # OR:  settings -> python -> interpreter -> add new -> /usr/bin/pypy3 -> add new -> virtual environment .venv based on pypy3
-# sudo apt install python3-dev pypy3-dev pypy3-venv libopenblas-dev gfortran libgeos-dev && .venv/bin/pip install sortedcontainers astar z3-solver lmfit sympy shapely
+# sudo apt install python3-dev pypy3-dev pypy3-venv libopenblas-dev gfortran libgeos-dev && .venv/bin/pip install sortedcontainers z3-solver lmfit sympy shapely
 sys.setrecursionlimit(100000)
 # from sortedcontainers import SortedList #SortedList('bat') + 'cat'
-# from astar import AStar #see astarExample.py
+# for an astar example, see 2026/10.py
 # from collections import defaultdict, deque, Counter
 # from z3.z3 import * # s = Solver(); x = Real('x'); y = Real('y'); s.add([x <= 10, x >= 10]); print(s); MAYBE s.minimize(sum(params)); print(s.check()); if s.check()==z3.sat: print(int(str(s.model()[x]))) #Int is sometimes slow, but also sometimes Real doesn't give you what you want
 # from sympy import * # x,y=symbols('x y'); print(solve([x <= 10, x >= 10]))
