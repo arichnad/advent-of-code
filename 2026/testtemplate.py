@@ -55,10 +55,3 @@ data='''
 # ...............................................................................................................................................................................................................................................E
 # '''.strip('\n').splitlines()
 
-data = [[column for column in line] for line in data]; W,H=len(data[0]),len(data)
-
-for j in range(H):
-	for i in range(W):
-		if data[j][i]=='S': startY,startX=j,i
-		if data[j][i]=='E': endY,endX=j,i
-

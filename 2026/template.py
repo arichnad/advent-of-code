@@ -18,36 +18,37 @@ sys.setrecursionlimit(100000)
 # from shapely import Polygon #print(Polygon([(0,0),(1,0),(1,1)]).area)
 # from testtemplate import *
 
-data1='''
+data1 = '''
 
 '''.strip('\n').splitlines()
-data2='''
+data2 = '''
 
 '''.strip('\n').splitlines()
-data3='''
+data3 = '''
 
 '''.strip('\n').splitlines()
-data4='''
+data4 = '''
 
 '''.strip('\n').splitlines()
 
-data=data1
-# import fileinput # data=[a.strip('\n') for a in fileinput.input()]
+data = data1
+# import fileinput # data = [a.strip('\n') for a in fileinput.input()]
 
-# data = [int(line) for line in data]; H=len(data)
-# data = [[int(column) for column in re.findall('-?\d+', line)] for line in data]; W,H=len(data[0]),len(data)
-# data = [[int(column) for column in line] for line in data]; W,H=len(data[0]),len(data)
-# data = [[int(column) for column in line.split(',')] for line in data]; W,H=len(data[0]),len(data)
-# data = [[column for column in line] for line in data]; W,H=len(data[0]),len(data)
+# data = [int(line) for line in data]; H = len(data)
+# data = [[int(column) for column in re.findall('-?\d+', line)] for line in data]; W, H = len(data[0]), len(data)
+# data = [[int(column) for column in line] for line in data]; W, H = len(data[0]), len(data)
+# data = [[int(column) for column in line.split(',')] for line in data]; W, H = len(data[0]), len(data)
+# data = [[column for column in line] for line in data]; W, H = len(data[0]), len(data)
 # python threads are not real:  thread=threading.Thread(target=lambda line: print(line), args=(line)); thread.start(); thread.join() # does not run in parallel on separate cores
 
 
-# for line in data:
 
 
 
-# dir = (dir+4)%4
-# dx,dy = [(1,0),(0,1),(-1,0),(0,-1)][dir] # clockwise, starting right
+
+
+# dir = (dir+4) % 4
+# dy, dx = [(0, 1), (1, 0), (0, -1), (-1, 0)][dir] # clockwise, starting right
 # dir = 1 if dy==1 else 3 if dx==0 else 0 if dx==1 else 2 # clockwise, starting right
 # dir = 'rdlu'.find(d.lower()) # clockwise, starting right
 # dir = ['right', 'down', 'left', 'up'].index(d.lower()) # clockwise, starting right
@@ -59,9 +60,9 @@ data=data1
 # 		for dy in range(-1, 2):
 # 			for dx in range(-1, 2):
 # 				# if dx==0 and dy==0: continue
-# 				if abs(dx)+abs(dy)!=1: continue
+# 				if abs(dx) + abs(dy) != 1: continue
 #
-# 				newY,newX=j+dy,i+dx
+# 				newY, newX = j + dy, i + dx
 # 				if newY<0 or newY>=H or newX<0 or newX>=W: continue
 #
 # for line in data: print(''.join(line))
@@ -69,11 +70,10 @@ data=data1
 # bfs simple queue (sorting slows things down some, you can remove sort if costs go up by the same every round)
 # for j in range(H):
 # 	for i in range(W):
-# 		if data[j][i]=='S': startY,startX=j,i
-# 		if data[j][i]=='E': endY,endX=j,i
-# positions = [(0, (startY, startX))]
-# endPoint = (endY, endX)
-# costs={}
+# 		if data[j][i]=='S': start = (j, i)
+# 		if data[j][i]=='E': end = (j, i)
+# positions = [(0, start)]
+# costs = {}
 # while len(positions) > 0:
 # 	# print(len(positions))
 # 	newPositions = []
@@ -87,31 +87,30 @@ data=data1
 # 		for dy in range(-1, 2):
 # 			for dx in range(-1, 2):
 # 				# if dx==0 and dy==0: continue
-# 				if abs(dx)+abs(dy) != 1: continue
-# 				ny,nx = y+dy,x+dx
+# 				if abs(dx) + abs(dy) != 1: continue
+# 				ny, nx = y + dy, x + dx
 # 				if ny < 0 or ny >= H or nx < 0 or nx >= W: continue
 # 				if data[ny][nx] == '#': continue
 #
 # 				newCost = cost + 1
-# 				newPoint = (ny, nx)
+# 				new = (ny, nx)
 #
-# 				if newPoint == endPoint:
+# 				if new == end:
 # 					print(newCost)
 # 					sys.exit(0)
 #
-# 				newPositions.append((newCost, newPoint))
-# 	positions=newPositions
-# print(costs[(endY, endX)])
+# 				newPositions.append((newCost, new))
+# 	positions = newPositions
+# print(costs[end])
 
 
 # bfs with a heap (fast sorting)
 # for j in range(H):
 # 	for i in range(W):
-# 		if data[j][i]=='S': startY,startX=j,i
-# 		if data[j][i]=='E': endY,endX=j,i
-# positions = [(0, (startY, startX))]
-# endPoint = (endY, endX)
-# costs={}
+# 		if data[j][i]=='S': start = (j, i)
+# 		if data[j][i]=='E': end = (j, i)
+# positions = [(0, start)]
+# costs = {}
 # while len(positions) > 0:
 # 	(cost, point) = heapq.heappop(positions)
 # 	(y, x) = point
@@ -124,47 +123,103 @@ data=data1
 # 	for dy in range(-1, 2):
 # 		for dx in range(-1, 2):
 # 			# if dx==0 and dy==0: continue
-# 			if abs(dx)+abs(dy)!=1: continue
-# 			ny,nx = y+dy,x+dx
+# 			if abs(dx) + abs(dy)!=1: continue
+# 			ny, nx = y + dy, x + dx
 # 			if ny < 0 or ny >= H or nx < 0 or nx >= W: continue
 # 			if data[ny][nx] == '#': continue
 #
-# 			newCost = cost+1
-# 			newPoint = (ny, nx)
+# 			newCost = cost + 1
+# 			new = (ny, nx)
 #
-# 			if newPoint==endPoint:
+# 			if new==end:
 # 				print(newCost)
 # 				sys.exit(0)
 #
-# 			costKey = newPoint
+# 			costKey = new
 # 			if costKey in costs and newCost >= costs[costKey]: continue
 #
-# 			heapq.heappush(positions, (newCost, newPoint))
-# print(costs[(endY, endX)])
+# 			heapq.heappush(positions, (newCost, new))
+# print(costs[end])
 
 # flood fill does NOT work when want a breadth first (minimum cost, that sort of thing)
 # for j in range(H):
 # 	for i in range(W):
-# 		if data[j][i]=='S': startY,startX=j,i
-# 		if data[j][i]=='E': endY,endX=j,i
-# visited=set()
+# 		if data[j][i]=='S': start = (j, i)
+# 		if data[j][i]=='E': end = (j, i)
+# visited = set()
 # def ff(point):
 # 	(y, x) = point
 # 	if (y, x) in visited: return 0
 # 	visited.add((y, x))
 #
-# 	answer=1
+# 	answer = 1
 # 	for dy in range(-1, 2):
 # 		for dx in range(-1, 2):
 # 			# if dx==0 and dy==0: continue
-# 			if abs(dx)+abs(dy)!=1: continue
-# 			ny,nx = y+dy,x+dx
+# 			if abs(dx) + abs(dy)!=1: continue
+# 			ny, nx = y + dy, x + dx
 # 			if ny < 0 or ny >= H or nx < 0 or nx >= W: continue
 # 			if data[ny][nx] == '#': continue
 #
-# 			newPoint = (ny, nx)
-# 			answer+=ff(newPoint)
+# 			new = (ny, nx)
+# 			answer += ff(new)
 # 	return answer
 #
-# print(ff((startY, startX), ))
+# print(ff(start, ))
 
+# astar
+# for j in range(H):
+# 	for i in range(W):
+# 		if data[j][i]=='S': start=(j, i)
+# 		if data[j][i]=='E': end=(j, i)
+#
+# distance = [[None for i in range(W)] for j in range(H)]
+# distance[end[0]][end[1]] = 0
+# changes = True
+# # bfs
+# while changes:
+# 	changes = False
+# 	for y in range(H):
+# 		for x in range(W):
+# 			if distance[y][x] is None: continue
+# 			for dy in range(-1, 2):
+# 				for dx in range(-1, 2):
+# 					# if dx==0 and dy==0: continue
+# 					if abs(dx) + abs(dy)!=1: continue
+# 					ny, nx = y + dy, x + dx
+# 					if ny < 0 or ny >= H or nx < 0 or nx >= W: continue
+# 					if data[ny][nx] == '#': continue
+# 					if distance[ny][nx] is not None: continue
+# 					distance[ny][nx]=distance[y][x] + 1
+# 					changes = True
+# heuristic=lambda pos: distance[pos[0]][pos[1]]
+# heap = [(heuristic(start), 0, start)]
+# best = {start: 0}
+# while heap:
+# 	score, dist, pos = heapq.heappop(heap)
+#
+# 	if dist > best[pos]: continue
+#
+# 	if pos==end:
+# 		print(dist)
+# 		break
+#
+# 	for dy in range(-1, 2):
+# 		for dx in range(-1, 2):
+# 			# if dx==0 and dy==0: continue
+# 			if abs(dx) + abs(dy)!=1: continue
+# 			ny, nx = pos[0] + dy, pos[1] + dx
+#
+# 			if ny < 0 or ny >= H or nx < 0 or nx >= W: continue
+# 			if data[ny][nx] == '#': continue
+#
+# 			new = (ny, nx)
+# 			newDist = dist + 1
+#
+# 			if newDist >= best.get(new, math.inf): continue
+#
+# 			best[new] = newDist
+# 			heapq.heappush(heap, (newDist + heuristic(new), newDist, new))
+#
+# if not heap:
+# 	print('failure')
